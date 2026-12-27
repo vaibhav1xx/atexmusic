@@ -1,0 +1,27 @@
+# Build outputs
+/target/
+/dist/
+/site/dist/
+/site/node_modules/
+/node_modules/
+
+# Secrets, local env, keys, and signing materials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.jks
+
+# Local caches, logs, and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+/.fresh_clone/
+/.shots/
+/.wrangler/

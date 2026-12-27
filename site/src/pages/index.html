@@ -1,0 +1,116 @@
+---
+title: AteX Music: Native Windows PC Music Player
+description: A native Windows 10 and 11 desktop music player built in Rust. Play your Spotify library and local audio files with synced lyrics, equalizer, casting, and sandboxed extensions.
+---
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>AteX Music for Windows PC</h1>
+          <p class="lead">A native desktop player for your Spotify library and local audio files, rendered directly on the GPU in Rust. No Electron, no Chromium, no browser tab overhead.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/download">Download for Windows</a>
+            <a class="btn btn-secondary" href="{{REPO_URL}}">View source on GitHub</a>
+          </div>
+          <p class="meta-line">Version {{VERSION}} &middot; Windows 10 / 11 (64-bit x64) &middot; MIT License</p>
+        </div>
+        <figure class="shot-frame">
+          <img src="/screenshots/home-studio.png" alt="AteX Music Windows app showing the Studio dark layout with library sidebar, home shelves, and bottom playback bar using fictional sample media">
+          <figcaption class="shot-caption">Actual AteX Music Windows build rendered with fictional sample media.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built as a Windows desktop tool</h2>
+          <p>AteX Music preserves the complete playback, lyrics, casting, equalizer, and extension engine of Mystify 0.8.2 while introducing a high-contrast studio interface and hardened defaults for Windows PCs.</p>
+        </div>
+        <div class="spec-grid">
+          <div class="panel">
+            <span class="panel-label">Playback &amp; Library</span>
+            <h3>Spotify library and local files together</h3>
+            <p>Sign in with Spotify's OAuth 2.0 device flow (some features require Spotify Premium), play gapless albums, browse synced artist discographies, add local audio files to playlists, and tune loudness normalization and smart crossfade up to 12 seconds.</p>
+          </div>
+          <div class="panel">
+            <span class="panel-label">Audio Control</span>
+            <h3>Equalizer, spectrum, and output profiles</h3>
+            <p>Shape audio with a 6-band or 12-band equalizer and live frequency spectrum. Save volume, normalization, and EQ presets per Windows audio output device, and pause automatically when headphones disconnect.</p>
+          </div>
+          <div class="panel">
+            <span class="panel-label">Lyrics &amp; Casting</span>
+            <h3>Synced lyrics and network speakers</h3>
+            <p>Follow line-synced and word-by-word lyrics with backing vocals and CJK reading support. Cast to Spotify Connect, Google Cast, DLNA/UPnP renderers, and Sonos speakers on your local network.</p>
+          </div>
+          <div class="panel">
+            <span class="panel-label">Isolation &amp; Extensibility</span>
+            <h3>Sandboxed QuickJS extensions and themes</h3>
+            <p>Load JavaScript extensions inside an isolated QuickJS runtime with explicit network, library, and playlist permissions. Customize colors, fonts, spacing, and layouts with live-reloading CSS theme files.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Real screenshots from the Windows app</h2>
+          <p>Every screenshot on this site is rendered directly by the rebranded AteX Music binary using fictional placeholder media and artwork.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot-frame">
+            <img src="/screenshots/album-studio.png" alt="AteX Music album view showing track list, play counts, durations, and cyan play controls using fictional sample media">
+            <figcaption class="shot-caption">Album view with Studio dark controls, plays, durations, and cyan active indicators.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="/screenshots/lyrics-studio.png" alt="AteX Music synced lyrics view open side-by-side with the playback Queue panel">
+            <figcaption class="shot-caption">Synced lyrics open side-by-side with the Queue panel using fictional sample lyrics.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="/screenshots/login.png" alt="AteX Music sign-in screen showing the AX monogram and Spotify device-code sign-in button">
+            <figcaption class="shot-caption">Sign-in screen with OAuth 2.0 device code flow and proxy configuration.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="/screenshots/setup.png" alt="AteX Music Windows per-user Setup screen showing folder selection, drive picker, and desktop shortcut toggle">
+            <figcaption class="shot-caption">Per-user Windows Setup installer with drive space checks and clean uninstall.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Identity and design tokens</h2>
+          <p>Hand-authored flat vector marks designed for crisp legibility from 16px Windows tray icons to 1024px high-DPI displays.</p>
+        </div>
+        <div class="brand-showcase">
+          <div class="brand-tile">
+            <img src="/brand/logo-mark.svg" alt="AteX Music AX monogram" width="72" height="72">
+            <span class="mono small muted">logo-mark.svg</span>
+          </div>
+          <div class="brand-tile">
+            <img src="/brand/wordmark.svg" alt="AteX custom wordmark" width="160" height="67">
+            <span class="mono small muted">wordmark.svg</span>
+          </div>
+          <div class="brand-tile brand-tile-light">
+            <img src="/brand/logo-mono-dark.svg" alt="AteX Music monochrome dark lockup" width="190" height="53">
+            <span class="mono small ink-text">logo-mono-dark.svg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Windows PC only</h2>
+          <p>AteX Music targets Windows 10 and Windows 11 (64-bit x64). There are no mobile, Android, iOS, TV, or browser web-app builds.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/download">Go to Windows downloads</a>
+          <a class="btn btn-secondary" href="/features">Inspect all features</a>
+          <a class="btn btn-secondary" href="/security">Read security model</a>
+        </div>
+      </div>
+    </section>

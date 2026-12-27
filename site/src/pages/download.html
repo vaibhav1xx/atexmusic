@@ -1,0 +1,72 @@
+---
+title: Download for Windows
+description: Download AteX Music for Windows 10 and 11 (x64) or build from source with Rust.
+---
+    <section class="page-hero">
+      <div class="container">
+        <h1>Download AteX Music for Windows</h1>
+        <p class="lead">Windows 10 and Windows 11 (64-bit x64) only. No mobile, Android, iOS, TV, or web-app downloads exist.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="spec-grid">
+          <div class="panel">
+            <span class="panel-label">Installer</span>
+            <h3>AteXMusic-{{VERSION}}-Setup.exe</h3>
+            <p class="muted">Per-user Windows installer. Adds Start Menu shortcut, optional Desktop shortcut, and clean Uninstall entry in Windows Settings. Requires no administrator privileges.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="{{REPO_URL}}/releases">Open GitHub Releases</a>
+            </div>
+          </div>
+          <div class="panel">
+            <span class="panel-label">Portable</span>
+            <h3>AteXMusic-{{VERSION}}-Portable.exe</h3>
+            <p class="muted">Run directly without installing. Shares the same isolated profile directory at <code>%LOCALAPPDATA%\atexmusic</code>.</p>
+            <div class="actions">
+              <a class="btn btn-secondary" href="{{REPO_URL}}/releases">View Release Assets</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice notice-caution">
+          <p><strong>Windows SmartScreen and unsigned binaries:</strong> AteX Music builds are not code-signed with an EV certificate. Always verify the downloaded file's SHA-256 hash against <code>SHA256SUMS.txt</code> from the official release page before running it.</p>
+          <p><strong>Security warning:</strong> AteX Music never distributes PowerShell installers or one-line fix scripts. Only download binaries from <code>{{REPO_URL}}/releases</code>.</p>
+        </div>
+
+        <h2>Verify SHA-256 checksum (PowerShell)</h2>
+        <div class="copy-row">
+          <span class="muted small">Compare the printed hash with the matching line in <code>SHA256SUMS.txt</code>. Discard the file if they differ.</span>
+          <button class="btn btn-secondary btn-sm" type="button" data-copy-target="verify-cmd">Copy command</button>
+        </div>
+        <pre><code id="verify-cmd">Get-FileHash -Algorithm SHA256 -LiteralPath '.\AteXMusic-{{VERSION}}-Setup.exe'</code></pre>
+
+        <h2>Build from source on Windows</h2>
+        <p class="muted">Requires Rust (1.90+ stable, MSVC toolchain) and Visual Studio C++ Build Tools (Desktop development with C++ workload).</p>
+        <div class="copy-row">
+          <span class="muted small">Outputs <code>target\release\AteXMusic.exe</code> and packages into <code>dist\windows\</code>.</span>
+          <button class="btn btn-secondary btn-sm" type="button" data-copy-target="build-cmd">Copy command</button>
+        </div>
+        <pre><code id="build-cmd">git clone {{REPO_URL}}.git
+cd atexmusic
+cargo build --locked --release --target x86_64-pc-windows-msvc -p mystify
+powershell -ExecutionPolicy Bypass -File scripts\package-windows.ps1</code></pre>
+
+        <h2>System requirements</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Operating System</td><td>Windows 10 (64-bit) or Windows 11 (64-bit)</td></tr>
+            <tr><td>Architecture</td><td>x86_64 (x64)</td></tr>
+            <tr><td>Graphics</td><td>DirectX 11 / 12 or Vulkan-capable GPU</td></tr>
+            <tr><td>Account</td><td>Spotify account for streaming (some features require Spotify Premium). Local audio playback works with local files directly.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>

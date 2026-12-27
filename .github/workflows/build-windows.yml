@@ -1,0 +1,108 @@
+# Builds and tests AteX Music for Windows (x64) and publishes a GitHub Release when dispatched manually on main.
+name: Build Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'crates/**'
+      - 'vendor/**'
+      - 'assets/**'
+      - 'scripts/package-windows.ps1'
+      - '.github/workflows/build-windows.yml'
+  pull_request:
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'crates/**'
+      - 'vendor/**'
+      - 'assets/**'
+      - 'scripts/package-windows.ps1'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$(head -1 RELEASE_NOTES.md)" != "# AteX Music $version" ]; then
+            echo "::error::RELEASE_NOTES.md does not match version $version"
+            exit 1
+          fi
+      - name: Verify new tag on manual release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.version.outputs.version }}
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Releases are published from main only"
+            exit 1
+          fi
+          if [ -n "$(git ls-remote origin "refs/tags/$TAG")" ]; then
+            echo "::error::$TAG already exists. Bump version in Cargo.toml first."
+            exit 1
+          fi
+
+  windows:
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run tests
+        run: cargo test --locked -p mystify-core -p mystify-audio -p mystify-player -p mystify
+      - name: Build Windows x64 release
+        run: cargo build --locked --release --target x86_64-pc-windows-msvc -p mystify
+      - name: Copy release binary for packaging
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path target/release | Out-Null
+          Copy-Item target/x86_64-pc-windows-msvc/release/AteXMusic.exe target/release/AteXMusic.exe -Force
+      - name: Package installer and portable executable
+        shell: pwsh
+        run: ./scripts/package-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: dist/windows/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [check, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+          path: files
+      - name: Verify checksums and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          (cd files && sha256sum -c SHA256SUMS.txt)
+          tail -n +2 RELEASE_NOTES.md > notes.md
+          gh release create "v$VERSION" files/* --target "$GITHUB_SHA" \
+            --title "AteX Music $VERSION" --notes-file notes.md

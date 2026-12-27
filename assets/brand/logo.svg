@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 64" width="228" height="64" role="img" aria-label="AteX Music">
+  <title>AteX Music</title>
+  <!-- AX Monogram -->
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#07090E"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="#1E2738" stroke-width="2"/>
+  <path d="M15 12H23L27.5 31.5H20.2L19 25.5L14 52H6Z" fill="#F4F7FB"/>
+  <path d="M22.8 43.5H30.2L32 52H24.6Z" fill="#F4F7FB"/>
+  <path d="M15 34H28.5L34 37.5L28.5 41H13.5Z" fill="#00E5FF"/>
+  <path d="M35.5 12H43.5L58 52H50Z" fill="#F4F7FB"/>
+  <path d="M50 12H58L52.8 26.8L48.7 15.8Z" fill="#F4F7FB"/>
+  <path d="M40.8 36.2L44.9 47.2L43 52H35.5Z" fill="#F4F7FB"/>
+  <!-- Custom AteX Wordmark -->
+  <g transform="translate(76, 0)">
+    <path d="M16 12H24L29 31.5H21.6L20 25L14 52H6Z" fill="#F4F7FB"/>
+    <path d="M24 43.5H31.5L33.5 52H26Z" fill="#F4F7FB"/>
+    <path d="M16.5 34H30L35.5 37.5L30 41H15Z" fill="#00E5FF"/>
+    <path d="M47 14H54V23H62V29H54V42.5C54 44.5 55 45.5 57.2 45.5H62V52H55.5C49.8 52 47 48.8 47 43V29H41.5V23H47Z" fill="#F4F7FB"/>
+    <path d="M68 37.5C68 28.2 74.5 22.4 83.4 22.4C92.4 22.4 98.4 28.4 98.4 38.2V39.8H75.2C75.9 44.2 79 46.6 84 46.6C87.4 46.6 90.2 45.4 92 43.3L97 47C94 50.6 89.5 52.6 83.6 52.6C74.2 52.6 68 46.6 68 37.5ZM75.4 34.4H91.1C90.6 30.2 87.6 27.8 83.4 27.8C79.2 27.8 76.2 30.2 75.4 34.4Z" fill="#F4F7FB"/>
+    <path d="M107 12H115.5L133 52H124.5Z" fill="#F4F7FB"/>
+    <path d="M124.5 12H133L126.2 27.6L121.6 17Z" fill="#F4F7FB"/>
+    <path d="M113.8 36.4L118.4 47L115.5 52H107Z" fill="#F4F7FB"/>
+  </g>
+</svg>

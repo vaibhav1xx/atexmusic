@@ -1,0 +1,39 @@
+---
+title: Changelog
+description: Release history and changes in AteX Music for Windows PC.
+---
+    <section class="page-hero">
+      <div class="container-narrow">
+        <h1>Changelog</h1>
+        <p class="lead">Verified changes shipped in AteX Music.</p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <div class="container-narrow">
+        <h2>0.8.2: AteX Music Windows release</h2>
+        <p class="mono small muted">Base upstream: Mystify 0.8.2 (commit ec85eca)</p>
+        <h3>Rebranding and identity</h3>
+        <ul>
+          <li>Rebranded application title, executable (<code>AteXMusic.exe</code>), Windows resources, Setup/Portable packaging, tray menu, autostart key, single-instance mutex, and all 13 UI translation catalogs to AteX Music.</li>
+          <li>Isolated user profile storage to <code>%LOCALAPPDATA%\atexmusic</code> and mutex to <code>Local\AteXMusic.Player.v1</code> so existing installations of other players are unaffected.</li>
+          <li>Replaced the legacy floral vinyl icon and purple palette with a hand-authored flat AX monogram, custom AteX wordmark, OLED dark surface palette (<code>#07090E</code>), and single cyan accent (<code>#00E5FF</code>).</li>
+          <li>Replaced proprietary Spotify Mix font files with SIL OFL 1.1 <code>IBM Plex Sans</code> and <code>IBM Plex Mono</code>.</li>
+          <li>Removed upstream funding configs, spam-bot workflows, and non-repo scratch files.</li>
+        </ul>
+        <h3>Security and reliability hardening</h3>
+        <ul>
+          <li>Fixed fail-open HTTP client construction inside the QuickJS extension runner and added connect/request timeouts.</li>
+          <li>Hardened the GitHub Releases updater to target <code>vaibhav1xx/atexmusic</code>, enforce HTTPS-only redirects on trusted GitHub hosts, verify release asset URLs, and cap checksum file downloads at 64 KB.</li>
+          <li>Hardened the local LAN media server with constant-time session token comparison and path traversal guards.</li>
+          <li>Gated diagnostic <code>eprintln!</code> output behind debug builds so release builds emit zero console chatter.</li>
+          <li>Added a stricter <code>.gitignore</code> covering build artifacts, secrets, keystores, and local env files.</li>
+        </ul>
+        <h3>Accessibility and desktop defaults</h3>
+        <ul>
+          <li>Enabled visible cyan keyboard focus rings in both the main window and Setup installer.</li>
+          <li>Set the flat Studio dark layout as the default appearance while preserving Ambient Glass as an option in Settings.</li>
+          <li>Preserved 100% of Mystify 0.8.2 playback, lyrics, equalizer, local files, Spotify Connect, Google Cast, DLNA/UPnP/Sonos casting, history, and extension functionality.</li>
+        </ul>
+      </div>
+    </section>

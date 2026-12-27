@@ -1,0 +1,42 @@
+---
+title: Privacy Policy
+description: Plain-language privacy policy for the AteX Music Windows PC app and static website.
+---
+    <section class="page-hero">
+      <div class="container-narrow">
+        <h1>Privacy Policy</h1>
+        <p class="lead">Plain-language summary of how the AteX Music website and Windows desktop app handle data.</p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <div class="container-narrow">
+        <div class="notice">
+          <p><strong>Draft notice:</strong> This document is provided in plain language for an open-source project governed in <code>[JURISDICTION]</code>. It is not legal advice and should be reviewed by a qualified human advisor before formal commercial publication.</p>
+        </div>
+
+        <h2>This website</h2>
+        <p>The AteX Music marketing website at <code>{{BASE_URL}}</code> is a static site served over HTTPS via Cloudflare Pages. It sets no cookies, runs no analytics, displays no advertisements, embeds no third-party fonts or trackers, and collects no personal form submissions.</p>
+
+        <h2>The Windows desktop app</h2>
+        <ul>
+          <li><strong>No developer backend or telemetry:</strong> AteX Music does not run an account server and does not collect telemetry, crash dumps, or usage metrics.</li>
+          <li><strong>Local storage:</strong> Preferences, audio cache, local file indexes, themes, extension storage, and optional listening history are stored locally under <code>%LOCALAPPDATA%\atexmusic</code>.</li>
+          <li><strong>Encrypted credentials:</strong> Spotify OAuth session tokens and optional proxy credentials are encrypted at rest on Windows using Windows DPAPI.</li>
+          <li><strong>Local listening history:</strong> You can pause recording or clear local listening history at any time in <strong>Settings &rarr; General &rarr; Listening history</strong>.</li>
+          <li><strong>Debug info button:</strong> <strong>Copy debug info</strong> generates a local summary containing hardware, OS, graphics, and build details only. It excludes your account, device names, paths, and song titles. Review it before pasting into a public issue.</li>
+        </ul>
+
+        <h2>Third-party services you connect to</h2>
+        <p>When you use streaming or online features, AteX Music communicates directly from your PC to the relevant services under their own privacy policies:</p>
+        <ul>
+          <li><strong>Spotify:</strong> authentication, catalog, library, playback, and optional listening history reporting.</li>
+          <li><strong>Lyrics services:</strong> Spotify, LyricsPlus, BiniLyrics, and LRCLIB when fetching synced lyrics.</li>
+          <li><strong>GitHub Releases:</strong> manual or quiet version checks to <code>api.github.com/repos/vaibhav1xx/atexmusic/releases/latest</code>.</li>
+          <li><strong>Extensions:</strong> user-installed QuickJS extensions only access the internet if you explicitly grant the <code>network</code> permission.</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>For privacy questions, open an issue on <a href="{{REPO_URL}}/issues">GitHub Issues</a>.</p>
+      </div>
+    </section>

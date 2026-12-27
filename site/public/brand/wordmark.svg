@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 64" width="152" height="64" role="img" aria-label="AteX">
+  <title>AteX</title>
+  <!-- Uppercase A with cyan playback needle crossbar -->
+  <path d="M16 12H24L29 31.5H21.6L20 25L14 52H6Z" fill="#F4F7FB"/>
+  <path d="M24 43.5H31.5L33.5 52H26Z" fill="#F4F7FB"/>
+  <path d="M16.5 34H30L35.5 37.5L30 41H15Z" fill="#00E5FF"/>
+  <!-- Lowercase t -->
+  <path d="M47 14H54V23H62V29H54V42.5C54 44.5 55 45.5 57.2 45.5H62V52H55.5C49.8 52 47 48.8 47 43V29H41.5V23H47Z" fill="#F4F7FB"/>
+  <!-- Lowercase e (precision geometric counter) -->
+  <path d="M68 37.5C68 28.2 74.5 22.4 83.4 22.4C92.4 22.4 98.4 28.4 98.4 38.2V39.8H75.2C75.9 44.2 79 46.6 84 46.6C87.4 46.6 90.2 45.4 92 43.3L97 47C94 50.6 89.5 52.6 83.6 52.6C74.2 52.6 68 46.6 68 37.5ZM75.4 34.4H91.1C90.6 30.2 87.6 27.8 83.4 27.8C79.2 27.8 76.2 30.2 75.4 34.4Z" fill="#F4F7FB"/>
+  <!-- Uppercase X with precise parallel diagonal cut -->
+  <path d="M107 12H115.5L133 52H124.5Z" fill="#F4F7FB"/>
+  <path d="M124.5 12H133L126.2 27.6L121.6 17Z" fill="#F4F7FB"/>
+  <path d="M113.8 36.4L118.4 47L115.5 52H107Z" fill="#F4F7FB"/>
+</svg>

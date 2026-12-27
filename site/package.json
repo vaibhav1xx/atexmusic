@@ -1,0 +1,14 @@
+{
+  "name": "atexmusic-site",
+  "version": "0.8.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

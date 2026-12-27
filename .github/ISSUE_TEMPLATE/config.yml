@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Official Windows Releases
+    url: https://github.com/vaibhav1xx/atexmusic/releases
+    about: Only download AteX Music for Windows from official GitHub Releases.
+  - name: AteX Music Website
+    url: https://atexmusic.pages.dev/
+    about: Features, documentation, and Windows download instructions.

@@ -1,0 +1,94 @@
+---
+title: Features
+description: Complete breakdown of AteX Music Windows PC desktop features including playback, lyrics, casting, equalizer, local files, history, and extensions.
+---
+    <section class="page-hero">
+      <div class="container">
+        <h1>Features</h1>
+        <p class="lead">Everything shipped in AteX Music {{VERSION}} for Windows 10 and 11 (x64). No upcoming roadmap claims presented as shipped.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Capabilities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Native Windows Runtime</strong></td>
+              <td>Pure Rust GPU-rendered desktop UI via <code>rust-glass</code>. No Electron, no Chromium, no embedded webview. Per-monitor DPI scaling (PerMonitorV2), remembered window size and position, startup display selector, system tray controls, and mini-player window.</td>
+            </tr>
+            <tr>
+              <td><strong>Playback &amp; Audio Engine</strong></td>
+              <td>Spotify library playback (Premium required for some features), gapless albums, loudness normalization, smart crossfade up to 12 seconds, sleep fade, auto-pause on device disconnect, shuffle styles (Random, Balanced, Fresh), per-output volume and EQ profiles, and Lossless support where your account provides it.</td>
+            </tr>
+            <tr>
+              <td><strong>Equalizer &amp; Spectrum</strong></td>
+              <td>6-band or 12-band equalizer with preamp control, automatic gain compensation toggle, frequency response curve view, and live spectrum visualization.</td>
+            </tr>
+            <tr>
+              <td><strong>Local Audio Files</strong></td>
+              <td>Scan local folders or drop individual audio files onto the window. Reads track/disc tags, folder art, and embedded or sidecar lyrics. Supports adding PC local files into Spotify playlists and tuning the audio cache limit (128 MB to 10 GB).</td>
+            </tr>
+            <tr>
+              <td><strong>Synced Lyrics</strong></td>
+              <td>Concurrent lyrics lookup across Spotify, LyricsPlus, BiniLyrics, and LRCLIB. Displays word-by-word timing and backing vocals where available, search within lyrics, click any line to seek, one-click full or single-line copy, and Japanese/Chinese/Korean reading guides.</td>
+            </tr>
+            <tr>
+              <td><strong>Casting &amp; Connect</strong></td>
+              <td>Control AteX Music from other devices via Spotify Connect ("This computer"), or cast to Google Cast speakers/groups, DLNA/UPnP renderers, and Sonos speakers on the same private LAN.</td>
+            </tr>
+            <tr>
+              <td><strong>Library &amp; Queue Workflow</strong></td>
+              <td>Drag tracks or multi-selections onto sidebar playlists, Liked Songs, or the Queue. Keep Lyrics and Queue open side-by-side. Filter playlists with <code>Ctrl+F</code>, jump to playing song with <code>Ctrl+J</code>, undo removals with <code>Ctrl+Z</code>, snooze tracks for 1/7/30 days, and use "Play once" requests.</td>
+            </tr>
+            <tr>
+              <td><strong>Listening History</strong></td>
+              <td>Opt-out local recording (up to 100,000 plays per account) stored under <code>%LOCALAPPDATA%\atexmusic\listening\</code>. Browse Timeline, daily calendar plays, top songs/artists/playlists, and export local recap PNG images.</td>
+            </tr>
+            <tr>
+              <td><strong>Themes &amp; Extensions</strong></td>
+              <td>Studio dark layout (default OLED <code>#07090E</code> with <code>#00E5FF</code> cyan accent) and optional Ambient Glass layout. Built-in theme presets, live-reloading <code>custom.css</code>, and sandboxed QuickJS extensions with explicit permissions (<code>network</code>, <code>library</code>, <code>playlists</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Windows Accessibility</strong></td>
+              <td>Visible cyan keyboard focus rings, full shortcut navigation, screen-reader accessibility labels, reduced motion support, and UI zoom from 50% to 300%.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Keyboard shortcuts</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Shortcut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Space</code></td><td>Play or pause</td></tr>
+            <tr><td><code>Ctrl+Left</code> / <code>Ctrl+Right</code></td><td>Previous or next track</td></tr>
+            <tr><td><code>Shift+Left</code> / <code>Shift+Right</code></td><td>Seek 5 seconds back or forward</td></tr>
+            <tr><td><code>Ctrl+S</code> / <code>Ctrl+R</code></td><td>Toggle shuffle / repeat</td></tr>
+            <tr><td><code>Ctrl+Up</code> / <code>Ctrl+Down</code></td><td>Adjust volume</td></tr>
+            <tr><td><code>M</code></td><td>Mute or unmute</td></tr>
+            <tr><td><code>Ctrl+K</code></td><td>Open search</td></tr>
+            <tr><td><code>Ctrl+J</code></td><td>Jump to currently playing song</td></tr>
+            <tr><td><code>Ctrl+H</code></td><td>Open listening history</td></tr>
+            <tr><td><code>Ctrl+Z</code></td><td>Undo recent removal or playback change</td></tr>
+            <tr><td><code>L</code> / <code>Q</code></td><td>Toggle Lyrics / Queue</td></tr>
+            <tr><td><code>Ctrl++</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code></td><td>Zoom interface in, out, or reset to 100%</td></tr>
+            <tr><td><code>F11</code> / <code>Esc</code></td><td>Toggle full screen / close active dialog</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>

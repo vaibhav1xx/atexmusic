@@ -1,0 +1,38 @@
+---
+title: Accessibility
+description: Accessibility commitment and features for AteX Music on Windows PC and this website.
+---
+    <section class="page-hero">
+      <div class="container-narrow">
+        <h1>Accessibility</h1>
+        <p class="lead">Designed for high-contrast readability, keyboard navigation, and predictable Windows scaling.</p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <div class="container-narrow">
+        <div class="notice">
+          <p><strong>Draft notice:</strong> Accessibility targets and compliance requirements vary by region (<code>[JURISDICTION]</code>). This statement reflects implemented behavior and should be reviewed by a human reviewer.</p>
+        </div>
+
+        <h2>In the Windows desktop app</h2>
+        <ul>
+          <li><strong>Keyboard focus rings:</strong> Focus indicators are enabled by default in both the main window and the Windows Setup installer using the high-contrast cyan accent (<code>#00E5FF</code>).</li>
+          <li><strong>Color contrast:</strong> Primary text (<code>#F4F7FB</code> on <code>#07090E</code>) measures 18.5:1, muted text (<code>#9EA9BC</code>) measures 8.1:1, faint text (<code>#828FA4</code>) measures 5.9:1, and the cyan accent (<code>#00E5FF</code>) measures 12.8:1. Automated contrast tests cover built-in theme presets.</li>
+          <li><strong>UI scaling &amp; DPI:</strong> Per-monitor DPI awareness (<code>PerMonitorV2</code>) and adjustable zoom from 50% to 300% (<code>Ctrl++</code>, <code>Ctrl+-</code>, <code>Ctrl+0</code>).</li>
+          <li><strong>Reduced motion:</strong> Respects reduced-motion preferences inside Settings.</li>
+          <li><strong>Accessibility labels:</strong> Controls expose descriptive names for assistive tools.</li>
+        </ul>
+
+        <h2>On this website</h2>
+        <ul>
+          <li>Skip-to-content link and semantic HTML landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>).</li>
+          <li>Visible <code>:focus-visible</code> outlines across all links, buttons, and controls.</li>
+          <li>Self-hosted <code>IBM Plex Sans</code> and <code>IBM Plex Mono</code> fonts with responsive layouts for desktop and narrow screens.</li>
+          <li>Descriptive <code>alt</code> text on screenshots and brand marks, and no flashing or scroll-triggered fade animations.</li>
+        </ul>
+
+        <h2>Report an accessibility barrier</h2>
+        <p>If you hit a keyboard trap, low-contrast state, or screen-reader issue, open a report at <a href="{{REPO_URL}}/issues">GitHub Issues</a>.</p>
+      </div>
+    </section>

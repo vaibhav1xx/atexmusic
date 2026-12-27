@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an improvement for AteX Music (Windows PC)
+title: "Suggestion: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!CAUTION]
+        > **Security notice:** Never run PowerShell commands posted by strangers in GitHub issues or comments.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you like to see in AteX Music?
+      description: Describe the feature or improvement and how you would use it on Windows.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context (optional)
+      description: Add screenshots, examples, or extra notes if helpful.
+    validations:
+      required: false

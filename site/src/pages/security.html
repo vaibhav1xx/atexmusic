@@ -1,0 +1,38 @@
+---
+title: Security
+description: Security model, hardening measures, and vulnerability reporting for AteX Music.
+---
+    <section class="page-hero">
+      <div class="container-narrow">
+        <h1>Security</h1>
+        <p class="lead">How AteX Music protects your Windows system, credentials, and network boundary.</p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <div class="container-narrow">
+        <div class="notice notice-caution">
+          <p><strong>PowerShell malware warning:</strong> Automated bots on GitHub sometimes post fake PowerShell "fixes" or installers in issues and pull requests. <strong>AteX Music has no PowerShell installer or one-line setup command.</strong> Never run PowerShell scripts from untrusted replies.</p>
+        </div>
+
+        <h2>Application security controls</h2>
+        <ul>
+          <li><strong>Windows DPAPI credential storage:</strong> Stored Spotify OAuth session tokens and manual proxy credentials are encrypted at rest with Windows DPAPI and zeroized when handled.</li>
+          <li><strong>No embedded webview or Electron:</strong> The desktop app renders directly on the GPU in Rust, eliminating browser DOM/XSS attack surfaces inside the player shell.</li>
+          <li><strong>Sandboxed QuickJS extensions:</strong> Extensions run on isolated threads with memory/stack/execution-time limits and explicit user-granted permissions (<code>network</code>, <code>library</code>, <code>playlists</code>).</li>
+          <li><strong>Fail-closed extension networking:</strong> Extension HTTP requests require <code>https://</code>, reject private/loopback/link-local IP ranges via custom DNS resolution, enforce redirect limits, cap response bodies at 4 MB, apply timeouts, and fail closed if the secure HTTP client cannot initialize.</li>
+          <li><strong>Hardened auto-update verification:</strong> Updates are never forced automatically. Asset and checksum URLs must match HTTPS GitHub Release hosts for <code>vaibhav1xx/atexmusic</code>, checksum files are capped at 64 KB, and binaries are verified with SHA-256 before launch.</li>
+          <li><strong>Local casting media server:</strong> Ephemeral LAN HTTP server serves only explicitly registered track slices behind a 128-bit session token checked in constant time, with concurrent client and header-size limits.</li>
+          <li><strong>Fail-closed proxy support:</strong> Invalid manual proxy settings route to a closed local port instead of silently falling back to direct connections.</li>
+        </ul>
+
+        <h2>Website security controls</h2>
+        <p>This static website ships a strict Content Security Policy (<code>default-src 'self'</code>, <code>connect-src 'none'</code>, <code>frame-ancestors 'none'</code>), HSTS, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, and a restrictive <code>Permissions-Policy</code> via Cloudflare Pages <code>_headers</code>.</p>
+
+        <h2>Unsigned Windows binaries</h2>
+        <p>Open-source builds are currently unsigned (no commercial EV code-signing certificate). Verify every release binary against <code>SHA256SUMS.txt</code> from <a href="{{REPO_URL}}/releases">GitHub Releases</a> before executing it.</p>
+
+        <h2>Reporting vulnerabilities</h2>
+        <p>If you discover a security vulnerability, open a report via <a href="{{REPO_URL}}/issues">GitHub Issues</a> (avoid posting real tokens, passwords, or personal data in public issues).</p>
+      </div>
+    </section>
