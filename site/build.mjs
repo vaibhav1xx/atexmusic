@@ -17,6 +17,7 @@ const version = (() => {
 const BASE_URL = 'https://atexmusic.pages.dev';
 const REPO_URL = 'https://github.com/vaibhav1xx/atexmusic';
 const RELEASE_URL = `${REPO_URL}/releases/tag/v${version}`;
+const RELEASE_DOWNLOAD_URL = `${REPO_URL}/releases/download/v${version}`;
 
 const NAV = [
   { href: '/', label: 'Overview' },
@@ -79,6 +80,7 @@ function renderLayout({ title, description, routePath, body }) {
     .replaceAll('{{VERSION}}', escapeHtml(version))
     .replaceAll('{{REPO_URL}}', REPO_URL)
     .replaceAll('{{RELEASE_URL}}', RELEASE_URL)
+    .replaceAll('{{RELEASE_DOWNLOAD_URL}}', RELEASE_DOWNLOAD_URL)
     .replaceAll('{{BASE_URL}}', BASE_URL);
 
   return `<!DOCTYPE html>
